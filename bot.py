@@ -1,4 +1,15 @@
-import requests, time
+import requests, time 
+import threading, os
+from flask import Flask
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Bot is alive!"
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+threading.Thread(target=run_flask, daemon=True).start()
+
 
 TOKEN = "9140685793:AAEalCSShgDU9IrRZFj7a_e3b_c9VqeSsOM"
 CHAT_ID = 6476565886
